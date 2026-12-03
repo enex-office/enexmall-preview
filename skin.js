@@ -27,7 +27,11 @@ function particles(colors){
   if(!colors||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   var n=innerWidth<760?35:80;
   for(var i=0;i<n;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1.2+Math.random()*3.2,v:.25+Math.random()*.7,p:Math.random()*6.28,c:colors[i%colors.length]});
+  var t0=Date.now();
   (function step(){
+    var age=Date.now()-t0;
+    if(age>11000){cx.clearRect(0,0,cv.width,cv.height);return}
+    cv.style.opacity=age>10000?String(Math.max(0,1-(age-10000)/1000)):"1";
     cx.clearRect(0,0,cv.width,cv.height);
     flakes.forEach(function(f){
       f.y+=f.v;f.p+=.012;f.x+=Math.sin(f.p)*.4;
@@ -47,7 +51,11 @@ function apply(){
   var id=current(),s=SKINS[id],c=load();
   document.body.setAttribute("data-skin",id);
   var mine=c.active===id,t=(mine&&c.title)||s.title,sub=(mine&&c.sub)||s.sub;
-  ribbon.innerHTML=id==="basic"?"":'<div class="wrap"><em>'+h(t)+'</em><span>'+h(sub)+'</span></div>';
+  var org=(typeof ORG==="string")?ORG:"",big,small;
+  if(org){small=id==="basic"?"MEMBERS ONLY":t;big=h(org)+(/협회$/.test(org)?" 회원사":"")+"<br>특별 혜택"}
+  else if(id==="basic"){small="ENEX OFFICE";big="사무실을<br>한 번에."}
+  else{small=sub;big=h(t)}
+  ribbon.innerHTML='<div class="wrap"><span>'+h(small)+'</span><em>'+big+'</em><div class="cta"><a class="btn btn-primary" href="#/quote">3분 견적받기</a><a class="btn btn-line" href="#/quote?chat=1">대화로 견적</a></div></div>';
   if(applied!==id){particles(s.flake);applied=id}
 }
 
@@ -84,6 +92,7 @@ function route(){
   apply();
 }
 window.addEventListener("hashchange",route);
+window.applySkin=apply;
 var f=document.querySelector("footer .cols");
 if(f){var d=document.createElement("div");d.innerHTML='<a href="#/admin">관리자 (시안)</a>';f.appendChild(d)}
 route();

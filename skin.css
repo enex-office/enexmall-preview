@@ -9,15 +9,20 @@
 /* 눈·꽃잎 */
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 body[data-skin="basic"] #fx{display:none}
-#ribbon .wrap{display:grid;justify-items:center;gap:6px;text-align:center;padding-top:54px;padding-bottom:54px}
-#ribbon em{font-style:normal;font-weight:900;font-size:clamp(30px,5.5vw,60px);letter-spacing:-.01em;line-height:1.15}
-#ribbon span{font-size:17px;font-weight:600}
+#ribbon{position:relative;color:#fff;background:linear-gradient(180deg,rgba(25,18,14,.15),rgba(25,18,14,.55)),url(a/case_s20_1.jpg) center/cover}
+#ribbon em,#ribbon span{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+body[data-skin="xmas"] #ribbon em{text-shadow:none}
+#ribbon .wrap{min-height:min(78vh,680px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding-top:48px;padding-bottom:48px}
+#ribbon em{font-style:normal;font-weight:900;font-size:clamp(40px,7.5vw,96px);letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+#ribbon span{font-size:clamp(16px,2vw,22px);font-weight:700;letter-spacing:.04em}
+#ribbon .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+#ribbon .btn-line{border-color:#fff;color:#fff}#ribbon .btn-line:hover{background:#fff;color:var(--ink)}
 
 /* 크리스마스: 위·아래는 겨울밤, 본문은 연한 새벽빛(글자 읽힘 유지) */
 body[data-skin="xmas"]{background:linear-gradient(165deg,#EEF0FF 0%,#F6EDFB 35%,#FDF6EC 65%,#EAF2FF 100%) fixed}
 body[data-skin="xmas"] header.top{background:rgba(247,244,255,.9)}
 body[data-skin="xmas"] .util{background:#141a3d;color:#cdd3f5;border:0}
-body[data-skin="xmas"] #ribbon{position:relative;color:#fff;background:radial-gradient(circle at 18% 30%,rgba(255,217,138,.35),transparent 32%),radial-gradient(circle at 82% 65%,rgba(190,140,255,.45),transparent 38%),linear-gradient(160deg,#0f1433,#2b2560 55%,#4b2f6e)}
+body[data-skin="xmas"] #ribbon{background:radial-gradient(ellipse at 50% 55%,rgba(15,12,30,.45),transparent 62%),linear-gradient(180deg,rgba(15,20,51,.02),rgba(15,20,51,.12) 60%,rgba(15,20,51,.4)),url(a/case_s20_1.jpg) center/cover}
 body[data-skin="xmas"] #ribbon em{background:linear-gradient(90deg,#fff,#ffe3a6,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,220,150,.45))}
 body[data-skin="xmas"] #ribbon::after{content:"";display:block;height:10px;background:radial-gradient(circle,#ffd98a 0 3px,transparent 4px) 0 0/34px 10px}
 body[data-skin="xmas"] .banner{background:linear-gradient(135deg,#F3EEFF,#FFF4E4)}
@@ -27,7 +32,7 @@ body[data-skin="xmas"] footer{background:#141a3d}
 
 /* 봄 */
 body[data-skin="spring"]{background:linear-gradient(170deg,#FFF5F7,#FAF7F3 45%,#F1F8EE) fixed}
-body[data-skin="spring"] #ribbon{background:linear-gradient(135deg,#FFE3EA,#FFF6E9 55%,#E3F2DC);color:#5b2a38}
+body[data-skin="spring"] #ribbon{background:linear-gradient(180deg,rgba(120,50,75,.35),rgba(80,35,50,.6)),url(a/hero_office.jpg) center/cover}
 body[data-skin="spring"] section.blk.alt{background:rgba(255,255,255,.6)}
 
 /* 관리자 */

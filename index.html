@@ -316,13 +316,19 @@ footer h3{color:#fff;font-size:20px}
 #homeCgroups h3 a{border:1.5px solid var(--brick);border-radius:999px;padding:9px 18px}
 #homeCgroups h3 a:hover{background:var(--brick);color:#fff}
 @media (max-width:760px){#homeCgroups .grid{grid-template-columns:1fr;gap:32px}#homeCgroups h3 a{padding:7px 12px;font-size:13px}}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px}.agree input{margin-top:5px}.agree small{color:var(--ink-soft)}
+/* 글 줄이기 · 큰 배너 하나 */
+#v-home .sh p,#v-home .mixnote,#v-home .card .code,#v-home .card .sp,#v-home .lc .ds{display:none}
+#v-home .banner{display:none}
+.concept{padding:64px 0}.concept p{margin-top:0}.concept h2{margin:0 0 16px}
+.pk details summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ink-soft);padding:4px 0}
 </style>
 <link rel="stylesheet" href="skin.css">
 </head>
 <body>
 <div class="proto">시안 화면입니다 · 가격·수량 기준은 <b>시안용 임시값(실제 아님)</b> · 실제 판매 전 [확인필요]</div>
 <div class="demo">시연: 보는 화면 → <button data-org="">일반 판매페이지</button><button data-org="벤처기업협회">벤처기업협회 회원사</button><button data-org="예시기업(주)">예시기업(주) 임직원</button></div>
-<div class="util"><div class="wrap"><a href="#/quote">견적 현황 조회</a><a href="#">로그인</a><a href="#">회원가입</a><a href="#">고객센터</a></div></div>
+<div class="util"><div class="wrap"><a href="#/quote">견적 현황 조회</a><a href="#/" data-soon="1">로그인</a><a href="#/" data-soon="1">회원가입</a><a href="#/" data-help="1">고객센터</a></div></div>
 <header class="top"><div class="wrap">
   <button class="burger" id="burger" aria-label="메뉴">☰</button>
   <a class="logo" href="#/">ENEX <em>OFFICE</em></a>
@@ -337,10 +343,8 @@ footer h3{color:#fff;font-size:20px}
 <!-- 홈 -->
 <div class="view" id="v-home">
   <section class="concept"><div class="wrap">
-    <small>ENEX OFFICE CONCEPT</small>
     <h2>일하는 하루를 받치는 일.<br>가장 오래 머무는 <br class="m">자리를 만듭니다.</h2>
-    <p>의자와 책상은 일하는 동안 우리 몸에 가장 가까이 붙어 있는 가구입니다. <br>싸기만 하다고 좋은 것도, 예쁘기만 하다고 좋은 것도 아닙니다. <br>쓰기 편한 실용성을 먼저 생각하고, 일에만 집중할 수 있는 환경을 만드는 데 온 정성을 담았습니다.</p>
-    <ul><li><b>실용</b>쓰기 편하게</li><li><b>편의</b>동선에 맞게</li><li><b>몰입</b>일에 집중</li></ul>
+    <p>싸기만 해서도, 예쁘기만 해서도 안 되니까.</p>
   </div></section>
   <div class="banner"><div class="wrap"><div class="tx"><div class="tags" id="bnTags"><span class="t1">가안입니다</span><span class="t2">MEMBERS ONLY BENEFIT</span></div>
     <h2 id="bnH"></h2><p id="bnP"></p>
@@ -356,20 +360,20 @@ footer h3{color:#fff;font-size:20px}
     <div class="pk-grid" id="homePk"></div></div></section>
 
   <section class="blk"><div class="wrap">
-    <div class="sh"><div><h2>개인·소규모 대표 상품</h2><p>품목마다 대표 상품만 모았습니다. 이름에서 용도와 크기가 읽히도록 정리한 예시입니다.</p></div><a class="more" href="#/list/all">제품 전체</a></div>
+    <div class="sh"><div><h2>품목별 추천 상품</h2><p>라인별로 하나씩 골랐습니다. 한 개부터 견적을 받으실 수 있습니다.</p></div><a class="more" href="#/list/all">제품 전체</a></div>
     <div id="homeCgroups"></div></div></section>
 
   <section class="blk alt"><div class="wrap">
     <div class="sh"><div><h2>견적은 이렇게 받습니다</h2></div></div>
     <div class="how">
-      <div><b>고르기</b><p><span>공간·인원·품목을 눌러서 고릅니다.</span><span>대화로 말씀하셔도 됩니다.</span></p></div>
-      <div><b>예상 견적서 받기</b><p><span>그 자리에서 바로</span><span>예상 금액이 담긴 견적서가 나옵니다.</span></p></div>
-      <div><b>담당자 확정</b><p><span>실측과 정식 견적은 담당자가 안내합니다.</span><span>결제는 그 뒤입니다.</span></p></div>
+      <div><b>고르기</b><p>누르거나, 말로.</p></div>
+      <div><b>예상 견적서 받기</b><p>그 자리에서 바로.</p></div>
+      <div><b>담당자 확정</b><p>실측·정식 견적 후 결제.</p></div>
     </div></div></section>
 
   <section class="blk"><div class="wrap">
     <div class="sh"><div><h2>이미 납품한 현장</h2></div><a class="more" href="#/cases">사례 더 보기</a></div>
-    <div class="strip" id="homeCases"></div></div></section>
+    <div class="strip" id="homeCases"></div><p style="text-align:center;margin-top:26px"><a class="btn btn-line" href="https://enex-office.github.io/enex-office/" target="_blank" rel="noopener">회사 소개·납품 실적 더 보기</a></p></div></section>
 </div>
 
 <!-- 라인 상세 -->
@@ -434,23 +438,23 @@ footer h3{color:#fff;font-size:20px}
 /* ---------- 데이터 (가격은 시안용 임시값) ---------- */
 var CATS=[
   {id:"chair",copy:"긴 업무 시간, 집중을 받쳐 주는",nm:"의자",sub:"업무용·회의용·중역용"},
-  {id:"desk",copy:"온전히 나에게 맞춘 자리",nm:"책상",sub:"중역·스탠다드·베이직"},
+  {id:"desk",copy:"온전히 나에게 맞춘 자리",nm:"책상",sub:"베이직·스탠다드·중역"},
   {id:"table",copy:"가벼운 커피챗부터 중요한 보고까지",nm:"테이블",sub:"회의·미팅"},
   {id:"part",copy:"함께 일해도 방해받지 않게",nm:"파티션",sub:"스크린·책상 위"}
 ];
 var LINES={
-  premium:{en:"PREMIUM",ds:"공간의 품격을 높이는 중역 오피스",img:"case_s34_1.jpg",per:1},
-  standard:{en:"STANDARD",ds:"업무 효율과 디자인을 균형 있게",img:"case_s23_1.jpg",per:5},
-  basic:{en:"BASIC",ds:"꼭 필요한 것을 단정하게 갖춘 오피스",img:"prod_desk.jpg",per:5}
+  basic:{en:"BASIC",ds:"꼭 필요한 것을 단정하게 갖춘 오피스",img:"prod_desk.jpg",per:5},
+  standard:{en:"STANDARD",ds:"업무 효율과 디자인을 균형 있게",img:"case_office_w.jpg",per:5},
+  premium:{en:"PREMIUM",ds:"공간의 품격을 높이는 중역 오피스",img:"case_s6_1.jpg",per:1}
 };
 var ITEMS=[
   {id:"desk-b",c:"desk",line:"basic",nm:"책상 1200 베이직",code:"DK-1200-B",sp:"W1200 × D700 × H720",ds:"기본에 충실한 업무 책상.",img:"prod_desk.jpg",p:90000},
-  {id:"desk-stay",c:"desk",line:"standard",nm:"책상 1200 스탠다드",code:"DK-1200-S",old:"DESK STAY",sp:"W1200 × D700 × H720",ds:"전선덕트·레벨러 내장, 배선이 깔끔한 업무 데스크.",img:"case_s23_1.jpg",p:130000,best:1},
-  {id:"prem-desk",c:"desk",line:"premium",nm:"중역 데스크 세트",code:"DK-2000-P",old:"PRIMIER 계열 [확인필요]",sp:"W2000 × D900 × H740 (규격 [확인필요])",ds:"데스크와 의자를 묶은 중역용 1인 세트.",img:"case_s34_1.jpg",p:1500000},
+  {id:"desk-stay",c:"desk",line:"standard",nm:"책상 1200 스탠다드",code:"DK-1200-S",old:"DESK STAY",sp:"W1200 × D700 × H720",ds:"전선덕트·레벨러 내장, 배선이 깔끔한 업무 데스크.",img:"case_s15_1.jpg",p:130000,best:1},
+  {id:"prem-desk",c:"desk",line:"premium",nm:"중역 데스크 세트",code:"DK-2000-P",old:"PRIMIER 계열 [확인필요]",sp:"W2000 × D900 × H740 (규격 [확인필요])",ds:"데스크와 의자를 묶은 중역용 1인 세트.",img:"case_s36_1.jpg",p:1500000},
   {id:"chair-b",c:"chair",line:"basic",nm:"사무용 의자 베이직",code:"CH-OF-B",sp:"규격 [확인필요]",ds:"기본 기능 중심의 사무용 의자.",img:"prod_chair.jpg",p:110000},
   {id:"chair-core",c:"chair",line:"standard",nm:"사무용 의자 스탠다드",code:"CH-OF-S",old:"TASK CHAIR CORE",sp:"W695 × D610 × H1170",ds:"요추지지대·동기 틸팅 사무용 의자.",img:"prod_chair.jpg",p:150000,best:1},
   {id:"chair-hive",c:"chair",line:"standard",nm:"회의 의자 스탠다드",code:"CH-MT-S",old:"MEETING CHAIR HIVE",sp:"W615 × D550 × H875",ds:"폴딩 다리 선택 가능, 강의실·회의실 겸용.",img:"prod_meeting.jpg",p:130000,best:1},
-  {id:"chair-exec",c:"chair",line:"premium",nm:"중역 의자",code:"CH-EX-P",sp:"규격 [확인필요]",ds:"중역실·접견용 의자.",img:"case_s39_1.jpg",p:650000},
+  {id:"chair-exec",c:"chair",line:"premium",nm:"중역 의자",code:"CH-EX-P",sp:"규격 [확인필요]",ds:"중역실·접견용 의자.",img:"case_s2_1.jpg",p:650000},
   {id:"table-meet",c:"table",nm:"회의 테이블 2400",code:"TB-2400-S",sp:"W2400 × D1000 × H730 [확인필요]",ds:"8~10인 회의용 대형 테이블.",img:"case_s33_1.jpg",p:450000},
   {id:"table-4",c:"table",nm:"미팅 테이블 4인",code:"TB-1400-S",sp:"W1400 × D800 × H730 [확인필요]",ds:"4인 미팅·상담용 테이블.",img:"case_s30_1.jpg",p:280000},
   {id:"table-round",c:"table",nm:"원형 미팅 테이블",code:"TB-R900-S",sp:"Φ900 [확인필요]",ds:"라운지·휴게 공간용.",img:"case_s14_1.jpg",p:190000},
@@ -458,10 +462,10 @@ var ITEMS=[
   {id:"part-30",c:"part",line:"standard",nm:"파티션 1200 스탠다드",code:"PT-1200-S",old:"PARTITION 30T",sp:"전면 1200 / 측면 700",ds:"공구 없이 조립되는 패브릭 파티션, 메모보드·행거 옵션.",img:"case_s12_1.jpg",p:95000,best:1},
   {id:"part-desk",c:"part",nm:"책상 위 스크린",code:"PT-S1200",sp:"W1200 × H450 [확인필요]",ds:"책상에 얹는 낮은 스크린.",img:"case_s22_1.jpg",p:60000}
 ];
-/* 목록 순서: 프리미엄 → 스탠다드 → 베이직 */
-ITEMS.sort(function(a,b){var o={premium:0,standard:1,basic:2};return (a.line?o[a.line]:3)-(b.line?o[b.line]:3)});
+/* 목록 순서: 베이직 → 스탠다드 → 프리미엄 */
+ITEMS.sort(function(a,b){var o={basic:0,standard:1,premium:2};return (a.line?o[a.line]:3)-(b.line?o[b.line]:3)});
 var MIXES={mix:"3라인 혼합",bal:"스탠다드 중심",val:"베이직 중심"};
-var MIXDESC={val:"프리미엄 1 + 베이직 나머지 ",bal:"프리미엄 1 + 스탠다드 나머지",mix:"프리미엄 + 스탠다드 + 베이직을 섞어 구성 (비율은 시안용)"};
+var MIXDESC={val:"프리미엄 1 + 베이직 나머지 ",bal:"프리미엄 1 + 스탠다드 나머지",mix:"프리미엄 + 스탠다드 + 베이직을 섞어 구성 "};
 var MIX="mix";
 function mkPack(n,mix){
   var pr=1,st=0,ba=0;
@@ -473,7 +477,7 @@ function mkPack(n,mix){
   o["chair-hive"]=Math.round(n*0.4);
   return o;
 }
-var PK_META={10:{t:"소규모 사무실",img:"case_s12_1.jpg",tag:"기본"},20:{t:"성장하는 팀",img:"case_s22_1.jpg",tag:"인기"},30:{t:"본격 사무공간",img:"case_s20_1.jpg",tag:"대량"}};
+var PK_META={10:{t:"소규모 사무실",img:"case_s15_1.jpg",tag:"기본"},20:{t:"성장하는 팀",img:"case_office_w.jpg",tag:"인기"},30:{t:"본격 사무공간",img:"case_s25_1.jpg",tag:"대량"}};
 function packs(){return [10,20,30].map(function(n){return {n:n,t:PK_META[n].t,img:PK_META[n].img,tag:PK_META[n].tag,set:mkPack(n,MIX)}})}
 function lineSet(line,n){
   var o={};
@@ -540,14 +544,14 @@ function card(it,label){
   var tag=typeof label==="string"?label:(it.best?"BEST":"");
   var pr=pHTML(it);
   return '<article class="card"><a href="#/item/'+it.id+'" class="im"><img src="a/'+it.img+'" alt="" loading="lazy">'+(tag?'<span class="badge">'+tag+'</span>':'')+'</a>'+
-    '<a href="#/item/'+it.id+'" class="nm">'+esc(it.nm)+'</a><div class="code">'+esc(it.code||'')+(it.old?' · 옛 모델명 '+esc(it.old):'')+'</div><div class="sp">'+esc(it.sp)+'</div>'+pr+
+    '<a href="#/item/'+it.id+'" class="nm">'+esc(it.nm)+'</a><div class="code">'+esc(it.code||'')+''+'</div><div class="sp">'+esc(it.sp)+'</div>'+pr+
     (it.soon?'':'<div class="acts"><button class="btn btn-primary" data-add="'+it.id+'" type="button">견적 담기</button><a class="btn btn-line" href="#/item/'+it.id+'">상세</a></div>')+'</article>';
 }
 function pkCard(p){
   var c={prem:p.set["prem-desk"]||0,st:p.set["desk-stay"]||0,ba:p.set["desk-b"]||0};
-  var mixTxt=[c.prem?'프리미엄 '+c.prem:'',c.st?'스탠다드 '+c.st:'',c.ba?'베이직 '+c.ba:''].filter(Boolean).join(' + ');
-  var ls=Object.keys(p.set).map(function(k){return '<li>'+esc(item(k).nm)+' '+p.set[k]+'개</li>'}).join("");
-  return '<article class="pk"><div class="im"><img src="a/'+p.img+'" alt="" loading="lazy"></div><div class="bd"><span class="tag">'+p.tag+'</span><div class="n">'+p.n+'<small>인 · '+p.t+'</small></div><div style="font-weight:700;font-size:14.5px;color:var(--brick)">'+mixTxt+'</div><ul>'+ls+'</ul>'+
+  var mixTxt=[c.ba?'베이직 '+c.ba:'',c.st?'스탠다드 '+c.st:'',c.prem?'프리미엄 '+c.prem:''].filter(Boolean).join(' + ');
+  var ls=Object.keys(p.set).sort(function(a,b){var o={basic:0,standard:1,premium:2},r=function(k){var l=item(k).line;return l?o[l]:3};return r(a)-r(b)}).map(function(k){return '<li>'+esc(item(k).nm)+' '+p.set[k]+'개</li>'}).join("");
+  return '<article class="pk"><div class="im"><img src="a/'+p.img+'" alt="" loading="lazy"></div><div class="bd"><span class="tag">'+p.tag+'</span><div class="n">'+p.n+'<small>인 · '+p.t+'</small></div><div style="font-weight:700;font-size:14.5px;color:var(--brick)">'+mixTxt+'</div><details><summary>구성 품목 보기</summary><ul>'+ls+'</ul></details>'+
     '<div class="pr"><span class="pp"><span style="font-size:12.5px;color:var(--ink-soft)">예상</span>'+tHTML(total(p.set),ctotal(p.set))+'</span><button class="btn btn-primary btn-sm" data-pack="'+p.n+'" type="button">이 구성으로 견적</button></div></div></article>';
 }
 function mixBar(){
@@ -577,9 +581,9 @@ document.addEventListener("click",function(e){
 
 /* ---------- 화면 렌더 ---------- */
 /* 첫 화면 대표 3종: 컨셉(라인)별 하나씩. 임시 선정 */
-var HOME_BEST={chair:["chair-exec","chair-hive","chair-b"],desk:["prem-desk","desk-stay","desk-b"],table:["table-meet","table-4","table-round"],part:["part-30","part-b","part-desk"]};
+var HOME_BEST={chair:["chair-b","chair-hive","chair-exec"],desk:["desk-b","desk-stay","prem-desk"],table:["table-meet","table-4","table-round"],part:["part-b","part-30","part-desk"]};
 function home(){
-  $("#homeLines").innerHTML=["premium","standard","basic"].map(lineCard).join("");
+  $("#homeLines").innerHTML=["basic","standard","premium"].map(lineCard).join("");
   $("#homePk").innerHTML=packs().map(pkCard).join("");
   var pkh=document.getElementById("homeMix");if(!pkh){pkh=document.createElement("div");pkh.id="homeMix";$("#homePk").parentNode.insertBefore(pkh,$("#homePk"))}pkh.innerHTML=mixBar();
   $("#homeCgroups").innerHTML=CATS.map(function(c){var its=ITEMS.filter(function(i){return i.c===c.id});return '<div class="cgroup"><p class="ccopy">'+c.copy+'</p><h3>'+c.nm+' <a href="#/list/'+c.id+'">'+c.nm+' 전체 보기</a></h3><div class="grid">'+HOME_BEST[c.id].map(function(k){var it=item(k);return card(it,(it.line?LINES[it.line].en+" ":"")+"BEST")}).join("")+'</div></div>'}).join("");
@@ -597,7 +601,7 @@ function detail(id){
   
   $("#itemBox").innerHTML='<div class="crumb" style="padding-top:30px">홈 &gt; 제품 &gt; '+esc(it.nm)+'</div><div class="detail" style="padding-top:12px"><div class="im"><img src="a/'+it.img+'" alt=""></div><div>'+
    '<h1>'+esc(it.nm)+'</h1><p class="lead">'+esc(it.ds)+'</p>'+
-   '<table class="spec"><tr><th>제품코드</th><td>'+esc(it.code||'')+(it.old?' <small style="color:var(--ink-soft)">(옛 모델명 '+esc(it.old)+')</small>':'')+'</td></tr><tr><th>규격(mm)</th><td>'+esc(it.sp)+'</td></tr><tr><th>색상</th><td>[확인필요]</td></tr><tr><th>납기</th><td>수량에 따라 안내 [확인필요]</td></tr><tr><th>설치</th><td>직접 설치 포함 가능(견적 시 선택)</td></tr></table>'+
+   '<table class="spec"><tr><th>제품코드</th><td>'+esc(it.code||'')+''+'</td></tr><tr><th>규격(mm)</th><td>'+esc(it.sp)+'</td></tr><tr><th>색상</th><td>[확인필요]</td></tr><tr><th>납기</th><td>수량에 따라 안내 [확인필요]</td></tr><tr><th>설치</th><td>직접 설치 포함 가능(견적 시 선택)</td></tr></table>'+
    '<div style="background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:6px 0 16px">'+pHTML(it)+'<p class="note" style="margin-top:8px">수량이 많으면 추가 협의가 가능합니다(담당자 안내). 금액은 시안용 임시값입니다.</p></div>'+
    '<div class="qty"><button type="button" id="qm">−</button><input id="qn" value="10" inputmode="numeric"><button type="button" id="qp">+</button></div>'+
    '<div class="rowbtn"><button class="btn btn-primary" id="dAdd" type="button">견적 담기</button><button class="btn btn-line" id="dBuy" type="button">바로 구매 (소량)</button></div>'+
@@ -628,6 +632,7 @@ function paintWizard(){
   if(s===4)h+='<h2>납품 시기와 예산은요?</h2><p class="sub">모르면 건너뛰어도 됩니다.</p><b>희망 납품 시기</b>'+opts(["1개월 이내","2~3개월","미정"],"when")+'<div style="height:16px"></div><b>예산</b>'+opts(["1천만원 이하","1~3천만원","3~5천만원","5천만원 이상","미정"],"budget");
   if(s===5)h+='<h2>연락처를 남겨 주세요</h2><p class="sub">예상 견적서를 바로 보여 드리고, 담당자가 정식 견적으로 이어서 연락드립니다.</p><div class="fgrid">'+
     [["org","기업·기관명","full"],["name","담당자","" ],["tel","연락처",""],["mail","이메일","full"],["place","납품 장소","full"],["note","요청사항","full"]].map(function(f){return '<label class="f '+f[2]+'">'+f[1]+(f[0]==="note"?'<textarea rows="3" data-f="'+f[0]+'">'+esc(W.f[f[0]])+'</textarea>':'<input data-f="'+f[0]+'" value="'+esc(W.f[f[0]])+'">')+'</label>'}).join("")+'</div>';
+  if(s===5)h+='<label class="agree"><input type="checkbox" id="agree"'+(W.agree?' checked':'')+'> <span><b>[필수]</b> 견적 안내를 위한 개인정보(담당자명·연락처·이메일) 수집·이용에 동의합니다.<br><small>보유 기간 등 세부 내용 [작성 필요]</small></span></label>';
   if(s===6)h=estimate();
   if(s<6)h+='<div class="qnav"><button class="btn btn-line" type="button" id="wPrev"'+(s===1?' style="visibility:hidden"':'')+'>이전</button><button class="btn btn-primary" type="button" id="wNext">'+(s===5?'예상 견적서 보기':'다음')+'</button></div>';
   pane.innerHTML=h;
@@ -637,7 +642,7 @@ function paintWizard(){
     if(s===2&&W.people===""&&W.people!==0)return toast("인원을 골라 주세요");
     if(s===2){var pk=packs().filter(function(x){return x.n===W.people})[0];if(pk)setCart(pk.set);else if(W.people>30){var r=W.people/30,o={};Object.keys(packs()[2].set).forEach(function(k){o[k]=Math.round(packs()[2].set[k]*r)});setCart(o)}else if(!Object.keys(cart).length)setCart(packs()[0].set)}
     if(s===3&&!Object.keys(cart).length)return toast("품목을 하나 이상 담아 주세요");
-    if(s===5){if(!W.f.org||!W.f.tel)return toast("기관명과 연락처는 꼭 필요합니다");}
+    if(s===5){if(!W.f.org||!W.f.tel)return toast("기관명과 연락처는 꼭 필요합니다");W.agree=document.getElementById("agree").checked;if(!W.agree)return toast("개인정보 수집·이용에 동의해 주세요");}
     W.step++;paintWizard();window.scrollTo({top:0,behavior:"smooth"})};
   pane.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var k=b.dataset.k,v=b.dataset.v;W[k]=k==="people"?parseInt(v,10):v;paintWizard();if(k==="space"||k==="people"){setTimeout(function(){var nx=$("#wNext");nx&&nx.click()},180)}}});
   pane.querySelectorAll("[data-q]").forEach(function(b){b.onclick=function(){var id=b.dataset.q,v=Math.max(0,(cart[id]||0)+parseInt(b.dataset.d,10)*(b.dataset.d>0&&(cart[id]||0)>=10?5:1));if(b.dataset.d<0&&(cart[id]||0)>10)v=(cart[id]||0)-5;cart[id]=v;if(!v)delete cart[id];saveCart();paintWizard()}});
@@ -764,6 +769,17 @@ window.addEventListener("hashchange",route);
 paintCart();route();
 </script>
 <script src="skin.js"></script>
+<script>
+(function(){
+function order(){var h=document.getElementById("v-home"),b=h.querySelector(".banner"),c=h.querySelector(".concept");
+  if(ORG){if(c.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)h.insertBefore(b,c)}else if(b.compareDocumentPosition(c)&Node.DOCUMENT_POSITION_FOLLOWING)h.insertBefore(c,b)}
+document.addEventListener("click",function(e){
+  var s=e.target.closest("[data-soon],[data-help]");if(s){e.preventDefault();if(s.dataset.help)document.getElementById("contact").scrollIntoView({behavior:"smooth"});else toast("회원 기능은 준비 중입니다");return}
+  if(e.target.closest("[data-org]"))setTimeout(function(){order();if(window.applySkin)applySkin()},0);
+});
+order();
+})();
+</script>
 <script>
 (function(){
 var n=document.getElementById("sideNav");
