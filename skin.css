@@ -154,13 +154,20 @@ body[data-skin="basic"] #ribbon .board .card2 .pr{color:#ffd98a;font-weight:700}
 .proto strong,.proto span{display:inline-block;animation:glow 1.4s ease-in-out infinite}
 .proto b{color:#ffa6cf;font-size:1.12em}
 @keyframes glow{0%,100%{opacity:1}50%{opacity:.6}}
-.demo{padding:12px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
-.demo .try{color:var(--brick);font-size:16px;animation:nudge 1.2s ease-in-out infinite;display:inline-block}
-.demo button{margin:0;padding:8px 16px;font-size:14px;font-weight:700;border:2px solid var(--brick);cursor:pointer;box-shadow:0 3px 0 rgba(166,53,60,.3)}
-.demo button:hover{transform:translateY(-2px)}
-.demo .skinpick{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.demo .skinpick a{margin:0;padding:7px 14px;border-width:2px}
-@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* 시연용 설정: 일부러 홈페이지와 어울리지 않게(샛노랑 + 맑은 고딕), 동그라미 선택 */
+.demo,.demo *{font-family:"Malgun Gothic","맑은 고딕",Dotum,"돋움",sans-serif!important;letter-spacing:0}
+.demo{background:#FFFF00;color:#000;border-top:4px solid #000;border-bottom:4px solid #000;padding:14px 12px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;align-items:center}
+.demo .try{font-size:18px;font-weight:900;text-align:left;line-height:1.35}
+.demo .try small{display:block;font-weight:400;font-size:13px}
+.demo .grp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;background:#fff;border:2px solid #000;padding:0 8px 0 0}
+.demo .grp em{font-style:normal;align-self:stretch;display:flex;align-items:center;font-size:14px;font-weight:700;background:#000;color:#FFFF00;padding:0 12px;margin-right:4px}
+.demo .grp button,.demo .grp a{display:inline-flex;align-items:center;gap:7px;margin:0;padding:10px 8px;background:none;border:0;border-radius:0;color:#000;font-size:15px;font-weight:700;cursor:pointer}
+.demo .grp button::before,.demo .grp a::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #000;background:#fff;box-sizing:border-box}
+.demo .grp button:hover,.demo .grp a:hover{text-decoration:underline}
+.demo .grp button:hover::before,.demo .grp a:hover::before{background:#ddd}
+.demo .grp button.on::before,.demo .grp a.on::before{border-width:2px;background:radial-gradient(circle,#D6001C 0 5px,#fff 6px)}
+.demo .grp button.on,.demo .grp a.on{background:none;color:#000;font-weight:900}
+@media (max-width:760px){.demo .try{width:100%;text-align:center}.demo .grp{width:100%;flex-direction:column;align-items:stretch;padding:0;gap:0}.demo .grp em{justify-content:center;padding:6px;margin:0}.demo .grp button,.demo .grp a{padding:10px 14px;justify-content:flex-start;border-top:1px solid #ccc}}
 @media (prefers-reduced-motion:reduce){.proto *,.demo .try{animation:none!important}}
 /* 가벽 */
 #simPlan .iw{stroke:#6b5b4e;stroke-width:130;fill:none;pointer-events:none}
@@ -182,7 +189,7 @@ body[data-skin="basic"] #ribbon .hs .etag{font-size:14px;border:1.5px solid curr
 body[data-skin="basic"] #ribbon .hs .who{font-size:16px;background:#fff;color:var(--brick);border:2px solid var(--brick);border-radius:8px;padding:5px 14px}
 body[data-skin="basic"] #ribbon .hs .desc{font-size:clamp(15px,1.8vw,20px);font-weight:700;word-break:keep-all}
 .hs .cta{margin-top:6px!important}
-.hs.basic{background:linear-gradient(135deg,#FBF4EA,#EFDFCB)}
+.hs.basic{background:linear-gradient(135deg,#E8D0AF,#C79F74)}
 .hs.newyear{background:linear-gradient(135deg,#7e262c,#b4444a);color:#fff}
 .hs.summer{background:linear-gradient(135deg,#d8f3fb,#a5dced)}
 .hs.holiday{background:linear-gradient(135deg,#231c46,#4b3a74);color:#fff}
@@ -225,3 +232,30 @@ body[data-skin="basic"] #ribbon .sim>.tx>span{font-size:15px;letter-spacing:0;wo
 @media (max-width:760px){.htabs{grid-area:auto;margin:0;border-radius:0;justify-self:stretch;padding:10px}.hs .in{padding-bottom:28px}}
 .proto .adm{display:inline-block;margin-right:12px;padding:3px 14px;border:2px solid #fff;border-radius:999px;color:#fff;font-size:.85em;vertical-align:2px}.proto .adm:hover{background:#fff;color:#0b0908}
 body[data-skin="spring"] #ribbon::after{content:"[예시사진입니다]";position:absolute;right:16px;bottom:12px;color:rgba(255,255,255,.55);font-weight:900}
+
+/* 왼쪽 바로가기: 제목 + 화살표 */
+@media (min-width:1360px){
+.side-nav{top:max(332px,calc(50% - 150px));transform:none}
+.side-nav .sn-t{display:block;width:100%;background:#232a36;color:#fff;font-size:12px;font-weight:700;padding:9px 0;border-radius:8px 8px 0 0;cursor:default;pointer-events:none}
+.side-nav>div{border-top:0;border-radius:0 0 8px 8px}
+}
+.side-nav>div{gap:0;padding:0;border:1.5px solid #232a36;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 8px 22px rgba(20,25,35,.28)}
+@media (min-width:1360px){.side-nav>div{border-top:0;border-radius:0 0 8px 8px}}
+.side-nav div button{display:flex;justify-content:space-between;align-items:center;gap:4px;width:84px;border-radius:0;padding:10px 9px 10px 11px;border-top:1px solid #dde1e8;white-space:nowrap;cursor:pointer;color:#1c2230}
+.side-nav div button:first-child{border-top:0}
+.side-nav div button::after{content:"›";font-size:17px;line-height:1;color:#2457d6}
+.side-nav div button:hover{background:#2457d6;color:#fff}
+.side-nav div button:hover::after{color:#fff}
+@media (max-width:1359px){.side-nav div button{width:112px;padding:11px 12px}}
+/* 머리줄 맨 왼쪽 QR: 바로가기와 같은 칸 */
+.qrbtn{position:absolute;left:12px;top:2px;width:87px;height:64px;display:flex;justify-content:center;align-items:center;background:none;border:0;padding:0;cursor:zoom-in}
+.qrbtn img{width:62px;height:62px;border:1px solid var(--line);background:#fff}
+@media (max-width:1359px){.qrbtn{display:none}}
+.qrbig{position:fixed;inset:0;z-index:200;background:rgba(20,18,16,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font-weight:700;cursor:zoom-out}
+.qrbig img{width:min(340px,80vw);background:#fff;border-radius:12px}
+/* 시연 설정과 소비자 화면의 경계 */
+.cut{display:flex;align-items:center;gap:14px;background:#fff;padding:10px 14px;font-family:"Malgun Gothic","맑은 고딕",Dotum,sans-serif;color:#D6001C;font-weight:700;font-size:15px;text-align:center}
+.cut::before,.cut::after{content:"";flex:1;border-top:3px dashed #D6001C}
+.cut span{flex:none;max-width:70%}
+.cut span::after{content:" ▼"}
+@media print{.cut,.demo{display:none!important}}

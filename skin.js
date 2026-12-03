@@ -5,7 +5,7 @@ var SKINS={
   xmas:{nm:"크리스마스",ds:"눈 내리는 몽환적인 겨울밤",title:"Merry Office-mas",sub:"연말 사무실 새 단장 특별전",flake:["#ffffff","#bcd0ff","#ffd98a","#e7c6ff"],sw:"linear-gradient(135deg,#141a3d,#5b3a86 60%,#ffd98a)"},
   spring:{nm:"봄 새단장",ds:"꽃잎이 흩날리는 화사한 화면",title:"Spring New Office",sub:"신학기·상반기 입주 준비전",flake:["#f6a9c0","#ffd1dc","#f8bfd0"],sw:"linear-gradient(135deg,#fff3f6,#f6a9c0 70%,#b7dcb0)"}
 };
-var KEY="mallskin",DEFAULT="xmas"; /* 관리자에서 저장하기 전의 기본 스킨 */
+var KEY="mallskin",DEFAULT="basic"; /* 관리자에서 저장하기 전의 기본 스킨 */
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));return true}catch(e){return false}}
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
@@ -379,6 +379,13 @@ function addKind(id){
   g.forEach(function(x){SIM.objs.push(x)});SIM.sel=SIM.objs.indexOf(o);shift(g,0,0);paintSim();
 }
 
+/* 폰으로 보기 QR(공개 주소). 누르면 크게 */
+var head=document.querySelector("header.top");
+if(head){
+  var qb=document.createElement("button");qb.type="button";qb.className="qrbtn";qb.title="휴대폰으로 보기 (누르면 크게)";qb.innerHTML='<img src="a/qr.png" alt="휴대폰으로 보기 QR">';head.appendChild(qb);
+  qb.onclick=function(){var d=document.createElement("div");d.className="qrbig";d.innerHTML='<img src="a/qr.png" alt="QR">휴대폰 카메라로 찍으면 열립니다';d.onclick=function(){d.remove()};document.body.appendChild(d)};
+}
+
 var ribbon=document.createElement("div");ribbon.id="ribbon";
 var home=document.getElementById("v-home");home.insertBefore(ribbon,home.firstChild);
 
@@ -480,7 +487,7 @@ if(window.IntersectionObserver&&!matchMedia("(prefers-reduced-motion: reduce)").
 
 var applied="",drawn="";
 var demo=document.querySelector(".demo");
-if(demo){var sp=document.createElement("span");sp.className="skinpick";sp.innerHTML=' <b class="try">화면 컨셉도 클릭해보세요 👉</b> <a data-skinlink="basic" href="?skin=basic#/">상시</a><a data-skinlink="xmas" href="?skin=xmas#/">크리스마스</a>';demo.appendChild(sp)}
+if(demo){var sp=document.createElement("span");sp.className="skinpick grp";sp.innerHTML='<em>화면 컨셉</em><a data-skinlink="basic" href="?skin=basic#/">상시 화면</a><a data-skinlink="xmas" href="?skin=xmas#/">크리스마스</a>';demo.insertBefore(sp,demo.querySelector(".grp"))}
 function apply(){
   var id=current(),s=SKINS[id],c=load();
   document.body.setAttribute("data-skin",id);
