@@ -536,3 +536,39 @@ var f=document.querySelector("footer .cols");
 if(f){var d=document.createElement("div");d.innerHTML='<a href="#/admin">관리자 (시안)</a>';f.appendChild(d)}
 route();
 })();
+
+/* 예시사진 워터마크: a/ 의 사진은 실제 판매 사진이 아니라서, 보일 때 사진 위에 글자를 찍어 바꿔 끼운다(원본 파일은 그대로) */
+(function(){
+  var cache={};
+  function mark(src){
+    return cache[src]||(cache[src]=new Promise(function(ok,no){
+      var im=new Image();
+      im.onload=function(){
+        var c=document.createElement("canvas"),W=c.width=im.naturalWidth,H=c.height=im.naturalHeight,x=c.getContext("2d"),t="[예시사진입니다]";
+        x.drawImage(im,0,0);
+        var base=Math.min(W,H*1.35),f=base*.085; /* 잘려 보이는 틀에서도 가운데는 남는다 */
+        x.translate(W/2,H/2);x.rotate(-18*Math.PI/180);
+        x.font="900 "+f+"px sans-serif";x.textAlign="center";x.textBaseline="middle";
+        x.lineWidth=f*.09;x.strokeStyle="rgba(0,0,0,.18)";x.fillStyle="rgba(255,255,255,.46)";
+        x.strokeText(t,0,0);x.fillText(t,0,0);
+        try{c.toBlob(function(b){b?ok(URL.createObjectURL(b)):no()},"image/jpeg",.88)}catch(e){no(e)}
+      };
+      im.onerror=no;im.src=src;
+    }));
+  }
+  function img(el){
+    var s=el.getAttribute&&el.getAttribute("src");
+    if(el.tagName!=="IMG"||!s||!/^a\/[^\/]+\.jpg$/.test(s))return;
+    mark(s).then(function(u){if(el.getAttribute("src")===s)el.src=u},function(){});
+  }
+  function sweep(root){
+    if(root.tagName==="IMG")img(root);
+    if(root.querySelectorAll)root.querySelectorAll("img").forEach(img);
+  }
+  new MutationObserver(function(ms){ms.forEach(function(m){
+    if(m.type==="attributes")img(m.target);else m.addedNodes.forEach(sweep);
+  })}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});
+  sweep(document.body);
+  var ph=document.querySelector(".banner .ph");
+  if(ph)mark("a/hero_office.jpg").then(function(u){ph.style.backgroundImage="url("+u+")"},function(){});
+})();

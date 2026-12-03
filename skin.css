@@ -224,3 +224,4 @@ body[data-skin="basic"] #ribbon .sim>.tx>span{font-size:15px;letter-spacing:0;wo
 @media (max-width:760px){.stage{width:100%}.rig{transform:none;padding:0 0 30px 18px}.htabs i{display:none}}
 @media (max-width:760px){.htabs{grid-area:auto;margin:0;border-radius:0;justify-self:stretch;padding:10px}.hs .in{padding-bottom:28px}}
 .proto .adm{display:inline-block;margin-right:12px;padding:3px 14px;border:2px solid #fff;border-radius:999px;color:#fff;font-size:.85em;vertical-align:2px}.proto .adm:hover{background:#fff;color:#0b0908}
+body[data-skin="spring"] #ribbon::after{content:"[예시사진입니다]";position:absolute;right:16px;bottom:12px;color:rgba(255,255,255,.55);font-weight:900}
