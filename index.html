@@ -236,6 +236,9 @@ footer .cols{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between}
 .lc .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .lc .en{font-size:26px;font-weight:900;letter-spacing:-.01em;line-height:1.1}.lc .en small{display:block;font-size:15px;font-weight:600;color:var(--ink-soft);letter-spacing:0;margin-top:3px}
 .lc .pill{background:var(--sand);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14.5px;white-space:nowrap}
+.lc .lt{margin:2px 0 4px;padding-left:12px;border-left:3px solid var(--brick);font-size:15.5px;font-weight:400;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+.lc .lt b{display:block;font-size:17px;font-weight:700;color:var(--brick)}
+.lc .lt small{display:block;font-size:13.5px}
 .lc .ds{color:var(--ink-soft);font-size:15.5px}
 .lc .cand{font-size:13px;color:var(--ink-soft)}
 .lc .btn{margin-top:auto;border-radius:8px;background:#7A6048;color:#fff;padding:13px}
@@ -444,9 +447,9 @@ var CATS=[
   {id:"part",copy:"함께 일해도 방해받지 않게",nm:"파티션",sub:"스크린·책상 위"}
 ];
 var LINES={
-  basic:{en:"BASIC",ds:"꼭 필요한 것을 단정하게 갖춘 오피스",img:"prod_desk.jpg",per:5},
-  standard:{en:"STANDARD",ds:"업무 효율과 디자인을 균형 있게",img:"case_office_w.jpg",per:5},
-  premium:{en:"PREMIUM",ds:"공간의 품격을 높이는 중역 오피스",img:"case_s6_1.jpg",per:1}
+  basic:{en:"BASIC",tag:"<b>가성비의 정석</b><small>팀원용 가구</small>",ds:"꼭 필요한 것을 단정하게 갖춘 오피스",img:"prod_desk.jpg",per:5},
+  standard:{en:"STANDARD",tag:"<b>탄탄한 기본기</b><small>팀장·팀원용 가구</small>",ds:"업무 효율과 디자인을 균형 있게",img:"case_office_w.jpg",per:5},
+  premium:{en:"PREMIUM",tag:"<b>극강의 편안함</b><small>중역용 가구</small>",ds:"공간의 품격을 높이는 중역 오피스",img:"case_s6_1.jpg",per:1}
 };
 var ITEMS=[
   {id:"desk-b",c:"desk",line:"basic",nm:"책상 1200 베이직",code:"DK-1200-B",sp:"W1200 × D700 × H720",ds:"기본에 충실한 업무 책상.",img:"prod_desk.jpg",p:90000},
@@ -561,7 +564,7 @@ function mixBar(){
 function lineCard(id){
   var L=LINES[id],set=lineSet(id,L.per),t=total(set);
   return '<article class="lc"><a class="im" href="#/line/'+id+'"><img src="a/'+L.img+'" alt="" loading="lazy"></a><div class="bd"><div class="hd"><div class="en">'+L.en+'</div><span class="pill">'+L.per+'인 기준 '+man(t)+'~'+(ORG?'<br><small class="was" style="font-size:12px">소비자가 '+man(ctotal(set))+'</small>':'')+'</span></div>'+
-    '<p class="ds">'+L.ds+'</p><a class="btn" href="#/line/'+id+'">상품 구성 보기 ›</a></div></article>';
+    '<p class="lt">'+L.tag+'</p><p class="ds">'+L.ds+'</p><a class="btn" href="#/line/'+id+'">상품 구성 보기 ›</a></div></article>';
 }
 function lineView(id){
   var L=LINES[id];if(!L){location.hash="#/";return}
