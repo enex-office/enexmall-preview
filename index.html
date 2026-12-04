@@ -562,8 +562,8 @@ function mixBar(){
   return '<div class="mix">'+Object.keys(MIXES).map(function(k){return '<button type="button" class="'+(k===MIX?'on':'')+'" data-mix="'+k+'">'+MIXES[k]+'</button>'}).join("")+'</div><p class="mixnote">'+MIXDESC[MIX]+'</p>';
 }
 function lineCard(id){
-  var L=LINES[id],set=lineSet(id,L.per),t=total(set);
-  return '<article class="lc"><a class="im" href="#/line/'+id+'"><img src="a/'+L.img+'" alt="" loading="lazy"></a><div class="bd"><div class="hd"><div class="en">'+L.en+'</div><span class="pill">'+L.per+'인 기준 '+man(t)+'~'+(ORG?'<br><small class="was" style="font-size:12px">소비자가 '+man(ctotal(set))+'</small>':'')+'</span></div>'+
+  var L=LINES[id],set=lineSet(id,1),t=total(set);
+  return '<article class="lc"><a class="im" href="#/line/'+id+'"><img src="a/'+L.img+'" alt="" loading="lazy"></a><div class="bd"><div class="hd"><div class="en">'+L.en+'</div><span class="pill">1인 기준 '+man(t)+'~'+(ORG?'<br><small class="was" style="font-size:12px">소비자가 '+man(ctotal(set))+'</small>':'')+'</span></div>'+
     '<p class="lt">'+L.tag+'</p><p class="ds">'+L.ds+'</p><a class="btn" href="#/line/'+id+'">상품 구성 보기 ›</a></div></article>';
 }
 function lineView(id){
